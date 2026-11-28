@@ -1,0 +1,54 @@
+function protegerHTML(text) {
+    return String(text)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+}
+
+export function Llistat(incidencies) {
+
+    let files = '';
+
+    if (incidencies.length === 0) {
+        return `
+            <h2>Llistat d'incidències</h2>
+            <p>No hi ha incidències registrades.</p>
+        `;
+    }
+
+    for (const incidencia of incidencies) {
+        files += `
+            <tr>
+                <td>${protegerHTML(incidencia.id)}</td>
+                <td>${protegerHTML(incidencia.titol)}</td>
+                <td>${protegerHTML(incidencia.descripcio)}</td>
+                <td>${protegerHTML(incidencia.estat)}</td>
+                <td>${protegerHTML(incidencia.prioritat)}</td>
+                <td>${protegerHTML(incidencia.dataCreacio)}</td>
+                <td>${protegerHTML(incidencia.assignat)}</td>
+            </tr>
+        `;
+    }
+
+    return `
+        <h2>Llistat d'incidències</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Títol</th>
+                    <th>Descripció</th>
+                    <th>Estat</th>
+                    <th>Prioritat</th>
+                    <th>Data de creació</th>
+                    <th>Assignat</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${files}
+            </tbody>
+        </table>
+    `;
+}
