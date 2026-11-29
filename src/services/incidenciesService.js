@@ -86,3 +86,15 @@ export function eliminarIncidencia(id) {
 
     return false;
 }
+
+export function filtrarIncidencies(estat) {
+    let resultat = [];
+
+    for (const incidencia of incidencies) {
+        if (estat === 'tots' || incidencia.estat === estat) {
+            resultat.push(incidencia);
+        }
+    }
+
+    return resultat;
+}
