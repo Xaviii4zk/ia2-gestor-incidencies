@@ -92,3 +92,66 @@ Exercici: E02
 Branca: ia2/e02-vistes
 
 Versió: v0.2.0
+
+
+E03 - Crear i editar incidències
+
+Objectiu
+
+Poder afegir incidències noves i modificar les que ja existeixen.
+
+Feina realitzada
+
+Afegida una opció per crear incidències noves.
+
+Afegida una opció per editar incidències existents.
+
+Creat un formulari que serveix tant per crear com per editar incidències.
+
+Afegits camps per introduir el títol, la descripció, la persona assignada, l'estat i la prioritat.
+
+Afegits missatges per avisar quan falta alguna dada obligatòria.
+
+Mantingudes les dades introduïdes quan hi ha algun error.
+
+Afegida la creació automàtica de l'ID i la data de les incidències noves.
+
+Mantingudes la data i l'ID quan es modifica una incidència.
+
+Afegida una opció per cancel·lar sense guardar els canvis.
+
+Després de guardar una incidència, es mostra la seva informació.
+
+Comprovacions
+
+Es pot entrar al formulari per crear una incidència.
+
+Es pot crear una incidència nova.
+
+Es genera un ID i una data automàticament.
+
+Es mostren avisos quan falta alguna dada.
+
+Es mantenen les dades escrites quan hi ha errors.
+
+Es pot editar una incidència existent.
+
+Es mostren les dades de la incidència seleccionada.
+
+Es mantenen l'ID i la data quan s'edita.
+
+Es pot cancel·lar sense modificar les dades.
+
+Després de guardar els canvis es mostra la incidència actualitzada.
+
+Funcionen els botons enrere i endavant del navegador.
+
+La pàgina continua funcionant correctament després de recarregar-la.
+
+Versió
+
+Exercici: E03
+
+Branca: ia2/e03-formulari
+
+Versió: v0.3.0
