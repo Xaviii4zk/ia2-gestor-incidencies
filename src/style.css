@@ -88,3 +88,54 @@ th {
   background-color: #e2e8f0;
   color: #1e293b;
 }
+
+nav {
+  margin-bottom: 25px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 10px 16px;
+  background-color: #334155;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  background-color: #1e293b;
+}
+
+
+td a {
+  color: #2563eb;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+td a:hover {
+  text-decoration: underline;
+}
+
+
+#vista p {
+  margin-bottom: 15px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+#vista p strong {
+  color: #1e293b;
+}
+
+#vista a {
+  display: inline-block;
+  margin-top: 15px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#vista a:hover {
+  text-decoration: underline;
+}

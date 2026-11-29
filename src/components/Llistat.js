@@ -21,7 +21,11 @@ export function Llistat(incidencies) {
     for (const incidencia of incidencies) {
         files += `
             <tr>
-                <td>${protegerHTML(incidencia.id)}</td>
+                <td>
+                    <a href="#/incidencies/${protegerHTML(incidencia.id)}">
+                        ${protegerHTML(incidencia.id)}
+                    </a>
+                </td>
                 <td>${protegerHTML(incidencia.titol)}</td>
                 <td>${protegerHTML(incidencia.descripcio)}</td>
                 <td>${protegerHTML(incidencia.estat)}</td>
