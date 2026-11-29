@@ -3,8 +3,10 @@ import './style.css'
 import {
     obtenirIncidencies,
     afegirIncidencia,
-    actualitzarIncidencia
-} from './services/incidenciesService.js'   
+    actualitzarIncidencia,
+    eliminarIncidencia,
+    filtrarIncidencies
+} from './services/incidenciesService.js'
 
 import { Llistat } from './components/Llistat.js'
 import { Detall } from './components/Detall.js'
@@ -12,6 +14,7 @@ import { Formulari } from './components/Formulari.js'
 import { obtenirRuta, iniciarRouter } from './router.js'
 
 const incidencies = obtenirIncidencies();
+let filtreEstat = 'tots';
 
 const aplicacio = document.querySelector('#app');
 
@@ -34,7 +37,13 @@ function mostrarVista() {
     const ruta = obtenirRuta();
 
     if (ruta.vista === 'llistat') {
-        vista.innerHTML = Llistat(incidencies);
+        const incidenciesFiltrades = filtrarIncidencies(filtreEstat);
+
+        vista.innerHTML = Llistat(
+            incidenciesFiltrades,
+            filtreEstat,
+            incidencies.length
+        );
     }
     else if (ruta.vista === 'nova') {
         vista.innerHTML = Formulari();
@@ -170,5 +179,32 @@ function gestionarFormulario(evento) {
 }
 
 aplicacio.addEventListener('submit', gestionarFormulario);
+
+document.querySelector('#app').addEventListener('click', function(evento) {
+
+    let boto = evento.target;
+
+    boto = boto.closest('[data-action="eliminar"]');
+
+    if (boto !== null) {
+
+        const id = Number(boto.dataset.id);
+
+        const confirmacio = confirm('Segur que vols eliminar aquesta incidència?');
+
+        if (confirmacio) {
+            eliminarIncidencia(id);
+            mostrarVista();
+        }
+    }
+
+});
+
+aplicacio.addEventListener('change', function(evento) {
+    if (evento.target.id === 'filtreEstat') {
+        filtreEstat = evento.target.value;
+        mostrarVista();
+    }
+});
 
 iniciarRouter(mostrarVista);

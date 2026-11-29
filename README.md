@@ -155,3 +155,50 @@ Exercici: E03
 Branca: ia2/e03-formulari
 
 Versió: v0.3.0
+
+
+Exercici E04 — Eliminació i filtre per estat
+
+Objectiu
+
+Afegir la possibilitat d'eliminar incidències i filtrar-les segons el seu estat.
+
+Feina realitzada
+
+Afegir un botó per eliminar cada incidència.
+
+Mostrar un missatge de confirmació abans d'eliminar una incidència.
+
+Actualitzar el llistat després d'eliminar una incidència.
+
+Afegir un selector per filtrar les incidències per estat.
+
+Mostrar totes les incidències o només les obertes, en procés o tancades.
+
+Mostrar un missatge quan no hi ha incidències registrades.
+
+Mostrar un missatge quan el filtre no troba cap incidència.
+
+Comprovacions
+
+Comprovar que es pot eliminar una incidència acceptant la confirmació.
+
+Comprovar que si es cancel·la la confirmació, la incidència no s'elimina.
+
+Comprovar que es poden filtrar les incidències per tots els estats.
+
+Comprovar que el filtre funciona després de modificar l'estat d'una incidència.
+
+Comprovar que es pot eliminar una incidència mentre hi ha un filtre seleccionat.
+
+Comprovar que es mostra el missatge corresponent quan no hi ha incidències.
+
+Comprovar que es mostra el missatge corresponent quan el filtre no troba resultats.
+
+Versió
+
+Exercici: E04
+
+Branca: ia2/e04-filtre-eliminacio
+
+Versió: v0.4.0
