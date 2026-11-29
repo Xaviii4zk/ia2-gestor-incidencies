@@ -31,3 +31,28 @@ let incidencies = [
 export function obtenirIncidencies() {
     return incidencies;
 }
+
+
+export function afegirIncidencia(incidencia) {
+    let id = 1;
+
+    for (const element of incidencies) {
+        if (element.id >= id) {
+            id = element.id + 1;
+        }
+    }
+
+    const novaIncidencia = {
+        id: id,
+        titol: incidencia.titol,
+        descripcio: incidencia.descripcio,
+        estat: incidencia.estat,
+        prioritat: incidencia.prioritat,
+        dataCreacio: new Date().toISOString().split('T')[0],
+        assignat: incidencia.assignat
+    };
+
+    incidencies.push(novaIncidencia);
+
+    return novaIncidencia;
+}

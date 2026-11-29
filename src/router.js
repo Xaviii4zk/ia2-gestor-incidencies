@@ -5,20 +5,10 @@ export function obtenirRuta() {
         return {
             vista: 'llistat'
         };
-    } 
-
-    else if (ruta.startsWith('#/incidencies/')) {
-        const id = ruta.split('/')[2];
-
+    }
+    else if (ruta === '#/incidencies/nova') {
         return {
-            vista: 'detall',
-            id: id
-        };
-    } 
-
-    else {
-        return {
-            vista: 'desconeguda'
+            vista: 'nova'
         };
     }
 }
