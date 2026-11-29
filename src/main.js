@@ -3,8 +3,9 @@ import './style.css'
 import {
     obtenirIncidencies,
     afegirIncidencia,
-    actualitzarIncidencia
-} from './services/incidenciesService.js'   
+    actualitzarIncidencia,
+    eliminarIncidencia
+} from './services/incidenciesService.js' 
 
 import { Llistat } from './components/Llistat.js'
 import { Detall } from './components/Detall.js'
@@ -170,5 +171,25 @@ function gestionarFormulario(evento) {
 }
 
 aplicacio.addEventListener('submit', gestionarFormulario);
+
+document.querySelector('#app').addEventListener('click', function(evento) {
+
+    let boto = evento.target;
+
+    boto = boto.closest('[data-action="eliminar"]');
+
+    if (boto !== null) {
+
+        const id = Number(boto.dataset.id);
+
+        const confirmacio = confirm('Segur que vols eliminar aquesta incidència?');
+
+        if (confirmacio) {
+            eliminarIncidencia(id);
+            mostrarVista();
+        }
+    }
+
+});
 
 iniciarRouter(mostrarVista);

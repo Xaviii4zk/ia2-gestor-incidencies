@@ -32,6 +32,11 @@ export function Llistat(incidencies) {
                 <td>${protegerHTML(incidencia.prioritat)}</td>
                 <td>${protegerHTML(incidencia.dataCreacio)}</td>
                 <td>${protegerHTML(incidencia.assignat)}</td>
+                <td>
+                    <button type="button" class="boto-eliminar" data-action="eliminar" data-id="${protegerHTML(incidencia.id)}">
+                        Eliminar
+                    </button>
+                </td>
             </tr>
         `;
     }
@@ -48,6 +53,7 @@ export function Llistat(incidencies) {
                     <th>Prioritat</th>
                     <th>Data de creació</th>
                     <th>Assignat</th>
+                    <th>Accions</th>
                 </tr>
             </thead>
             <tbody>

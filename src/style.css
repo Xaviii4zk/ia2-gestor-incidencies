@@ -198,3 +198,16 @@ td a:hover {
 #formulariIncidencia a:hover {
   text-decoration: underline;
 }
+
+.boto-eliminar {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.boto-eliminar:hover {
+  background-color: #b02a37;
+}

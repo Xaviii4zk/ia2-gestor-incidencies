@@ -75,3 +75,14 @@ export function actualitzarIncidencia(id, dades) {
 
     return null;
 }
+
+export function eliminarIncidencia(id) {
+    for (let i = 0; i < incidencies.length; i++) {
+        if (incidencies[i].id === id) {
+            incidencies.splice(i, 1);
+            return true;
+        }
+    }
+
+    return false;
+}
