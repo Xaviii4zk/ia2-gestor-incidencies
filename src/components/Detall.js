@@ -19,6 +19,10 @@ export function Detall(incidencia) {
         <p><strong>Data de creació:</strong> ${protegerHTML(incidencia.dataCreacio)}</p>
         <p><strong>Assignat:</strong> ${protegerHTML(incidencia.assignat)}</p>
 
+        <a href="#/incidencies/${protegerHTML(incidencia.id)}/editar">
+            Editar incidència
+        </a>
+
         <a href="#/incidencies">Tornar al llistat</a>
     `;
 }

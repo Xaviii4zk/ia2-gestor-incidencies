@@ -56,3 +56,22 @@ export function afegirIncidencia(incidencia) {
 
     return novaIncidencia;
 }
+
+export function actualitzarIncidencia(id, dades) {
+
+    for (const incidencia of incidencies) {
+
+        if (incidencia.id === id) {
+
+            incidencia.titol = dades.titol;
+            incidencia.descripcio = dades.descripcio;
+            incidencia.assignat = dades.assignat;
+            incidencia.estat = dades.estat;
+            incidencia.prioritat = dades.prioritat;
+
+            return incidencia;
+        }
+    }
+
+    return null;
+}

@@ -1,6 +1,11 @@
 import './style.css'
 
-import { obtenirIncidencies, afegirIncidencia } from './services/incidenciesService.js'
+import {
+    obtenirIncidencies,
+    afegirIncidencia,
+    actualitzarIncidencia
+} from './services/incidenciesService.js'   
+
 import { Llistat } from './components/Llistat.js'
 import { Detall } from './components/Detall.js'
 import { Formulari } from './components/Formulari.js'
@@ -34,6 +39,26 @@ function mostrarVista() {
     else if (ruta.vista === 'nova') {
         vista.innerHTML = Formulari();
     }
+    else if (ruta.vista === 'editar') {
+        let incidenciaTrobada = null;
+
+        for (const incidencia of incidencies) {
+            if (incidencia.id === Number(ruta.id)) {
+                incidenciaTrobada = incidencia;
+            }
+        }
+
+        if (incidenciaTrobada !== null) {
+            vista.innerHTML = Formulari(incidenciaTrobada, {}, 'editar');
+        }
+        else {
+            vista.innerHTML = `
+                <h2>Incidència no trobada</h2>
+                <p>No existeix cap incidència amb aquest ID.</p>
+                <a href="#/incidencies">Tornar al llistat</a>
+            `;
+        }
+    }
     else if (ruta.vista === 'detall') {
         let incidenciaTrobada = null;
 
@@ -64,11 +89,14 @@ function mostrarVista() {
 }
 
 function gestionarFormulario(evento) {
+
     if (evento.target.id !== 'formulariIncidencia') {
         return;
     }
 
     evento.preventDefault();
+
+    const ruta = obtenirRuta();
 
     const datos = {
         titol: evento.target.elements.titol.value,
@@ -101,9 +129,17 @@ function gestionarFormulario(evento) {
     }
 
     if (Object.keys(errors).length > 0) {
-        vista.innerHTML = Formulari(datos, errors);
+
+        if (ruta.vista === 'editar') {
+            vista.innerHTML = Formulari(datos, errors, 'editar');
+        }
+        else {
+            vista.innerHTML = Formulari(datos, errors);
+        }
+
     }
     else {
+
         const incidencia = {
             titol: datos.titol.trim(),
             descripcio: datos.descripcio.trim(),
@@ -112,9 +148,24 @@ function gestionarFormulario(evento) {
             prioritat: datos.prioritat
         };
 
-        const novaIncidencia = afegirIncidencia(incidencia);
+        if (ruta.vista === 'editar') {
 
-        window.location.hash = `#/incidencies/${novaIncidencia.id}`;
+            const incidenciaActualitzada = actualitzarIncidencia(
+                Number(ruta.id),
+                incidencia
+            );
+
+            if (incidenciaActualitzada !== null) {
+                window.location.hash = `#/incidencies/${incidenciaActualitzada.id}`;
+            }
+
+        }
+        else {
+
+            const novaIncidencia = afegirIncidencia(incidencia);
+
+            window.location.hash = `#/incidencies/${novaIncidencia.id}`;
+        }
     }
 }
 

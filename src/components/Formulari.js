@@ -1,3 +1,4 @@
+
 function protegerHTML(text) {
     return String(text)
         .replaceAll('&', '&amp;')
@@ -7,10 +8,16 @@ function protegerHTML(text) {
         .replaceAll("'", '&#039;');
 }
 
+export function Formulari(incidencia = {}, errors = {}, mode = 'nova') {
 
-export function Formulari(incidencia = {}, errors = {}) {
+    let titolFormulari = 'Nova incidència';
+
+    if (mode === 'editar') {
+        titolFormulari = 'Editar incidència';
+    }
+
     return `
-        <h2>Nova incidència</h2>
+        <h2>${titolFormulari}</h2>
 
         <form id="formulariIncidencia">
             <label for="titol">Títol:</label>
