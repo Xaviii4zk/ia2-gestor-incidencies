@@ -2,6 +2,7 @@ import './style.css'
 
 import {
     obtenirIncidencies,
+    obtenirErrorCarrega,
     afegirIncidencia,
     actualitzarIncidencia,
     eliminarIncidencia,
@@ -35,6 +36,16 @@ const vista = document.querySelector('#vista');
 
 function mostrarVista() {
     const ruta = obtenirRuta();
+
+    const errorCarrega = obtenirErrorCarrega();
+
+    if (errorCarrega !== '') {
+        vista.innerHTML = `
+            <h2>Error</h2>
+            <p>${errorCarrega}</p>
+        `;
+        return;
+    }
 
     if (ruta.vista === 'llistat') {
         const incidenciesFiltrades = filtrarIncidencies(filtreEstat);
@@ -157,30 +168,36 @@ function gestionarFormulario(evento) {
             prioritat: datos.prioritat
         };
 
-        if (ruta.vista === 'editar') {
+        try {
 
-            const incidenciaActualitzada = actualitzarIncidencia(
-                Number(ruta.id),
-                incidencia
-            );
+            if (ruta.vista === 'editar') {
 
-            if (incidenciaActualitzada !== null) {
-                window.location.hash = `#/incidencies/${incidenciaActualitzada.id}`;
+                const incidenciaActualitzada = actualitzarIncidencia(
+                    Number(ruta.id),
+                    incidencia
+                );
+
+                if (incidenciaActualitzada !== null) {
+                    window.location.hash = `#/incidencies/${incidenciaActualitzada.id}`;
+                }
+
+            }
+            else {
+
+                const novaIncidencia = afegirIncidencia(incidencia);
+
+                window.location.hash = `#/incidencies/${novaIncidencia.id}`;
             }
 
-        }
-        else {
-
-            const novaIncidencia = afegirIncidencia(incidencia);
-
-            window.location.hash = `#/incidencies/${novaIncidencia.id}`;
+        } catch (error) {
+            alert(error.message);
         }
     }
 }
 
 aplicacio.addEventListener('submit', gestionarFormulario);
 
-document.querySelector('#app').addEventListener('click', function(evento) {
+aplicacio.addEventListener('click', function(evento) {
 
     let boto = evento.target;
 
@@ -193,8 +210,12 @@ document.querySelector('#app').addEventListener('click', function(evento) {
         const confirmacio = confirm('Segur que vols eliminar aquesta incidència?');
 
         if (confirmacio) {
-            eliminarIncidencia(id);
-            mostrarVista();
+            try {
+                eliminarIncidencia(id);
+                mostrarVista();
+            } catch (error) {
+                alert(error.message);
+            }
         }
     }
 
