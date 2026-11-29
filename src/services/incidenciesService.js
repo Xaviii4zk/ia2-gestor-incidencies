@@ -1,4 +1,6 @@
-let incidencies = [
+const clau = 'incidencies';
+
+const dadesMostra = [
     {
         id: 1,
         titol: "Error en iniciar sessió",
@@ -28,12 +30,71 @@ let incidencies = [
     }
 ];
 
+let incidencies = [];
+
+function validarIncidencies(dades) {
+
+    if (!Array.isArray(dades)) {
+        return false;
+    }
+
+    for (const incidencia of dades) {
+
+        if (typeof incidencia.id !== 'number' || incidencia.id <= 0) {
+            return false;
+        }
+
+        if (typeof incidencia.titol !== 'string' ||
+            typeof incidencia.descripcio !== 'string' ||
+            typeof incidencia.estat !== 'string' ||
+            typeof incidencia.prioritat !== 'string' ||
+            typeof incidencia.dataCreacio !== 'string' ||
+            typeof incidencia.assignat !== 'string') {
+            return false;
+        }
+
+        for (const altraIncidencia of dades) {
+            if (incidencia !== altraIncidencia &&
+                incidencia.id === altraIncidencia.id) {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+function guardarIncidencies() {
+    localStorage.setItem(clau, JSON.stringify(incidencies));
+}
+
+function carregarIncidencies() {
+
+    const dadesGuardades = localStorage.getItem(clau);
+
+    if (dadesGuardades === null) {
+        incidencies = dadesMostra;
+        guardarIncidencies();
+    }
+    else {
+        const dades = JSON.parse(dadesGuardades);
+
+        if (validarIncidencies(dades) === false) {
+            throw new Error('Les dades guardades no són vàlides.');
+        }
+
+        incidencies = dades;
+    }
+}
+
+carregarIncidencies();
+
 export function obtenirIncidencies() {
     return incidencies;
 }
 
-
 export function afegirIncidencia(incidencia) {
+
     let id = 1;
 
     for (const element of incidencies) {
@@ -54,6 +115,8 @@ export function afegirIncidencia(incidencia) {
 
     incidencies.push(novaIncidencia);
 
+    guardarIncidencies();
+
     return novaIncidencia;
 }
 
@@ -69,6 +132,8 @@ export function actualitzarIncidencia(id, dades) {
             incidencia.estat = dades.estat;
             incidencia.prioritat = dades.prioritat;
 
+            guardarIncidencies();
+
             return incidencia;
         }
     }
@@ -77,9 +142,15 @@ export function actualitzarIncidencia(id, dades) {
 }
 
 export function eliminarIncidencia(id) {
+
     for (let i = 0; i < incidencies.length; i++) {
+
         if (incidencies[i].id === id) {
+
             incidencies.splice(i, 1);
+
+            guardarIncidencies();
+
             return true;
         }
     }
@@ -88,9 +159,11 @@ export function eliminarIncidencia(id) {
 }
 
 export function filtrarIncidencies(estat) {
+
     let resultat = [];
 
     for (const incidencia of incidencies) {
+
         if (estat === 'tots' || incidencia.estat === estat) {
             resultat.push(incidencia);
         }
