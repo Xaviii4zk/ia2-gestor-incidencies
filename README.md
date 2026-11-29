@@ -202,3 +202,57 @@ Exercici: E04
 Branca: ia2/e04-filtre-eliminacio
 
 Versió: v0.4.0
+
+
+
+Exercici E05 — Persistència de les incidències
+
+Objectiu
+
+Guardar les incidències perquè no es perdin quan es recarrega o es tanca la pàgina.
+
+Feina realitzada
+
+Guardar les incidències perquè es mantinguin en obrir de nou l'aplicació.
+
+Carregar les incidències guardades quan s'inicia l'aplicació.
+
+Mostrar les incidències de mostra només quan encara no hi ha dades guardades.
+
+Guardar els canvis quan es crea, s'edita o s'elimina una incidència.
+
+Controlar els possibles errors en carregar o guardar les incidències.
+
+Mostrar un missatge quan no es poden carregar les dades correctament.
+
+Evitar perdre les dades anteriors si falla el guardat d'un canvi.
+
+Comprovacions
+
+Comprovar que les incidències es mantenen després de recarregar la pàgina.
+
+Comprovar que les dades de mostra només apareixen quan no hi ha dades guardades.
+
+Comprovar que es conserva el llistat quan no hi ha cap incidència.
+
+Comprovar que es pot crear una incidència i que continua apareixent després de recarregar.
+
+Comprovar que es pot editar una incidència i que els canvis es mantenen.
+
+Comprovar que es pot eliminar una incidència i que continua eliminada després de recarregar.
+
+Comprovar que es mostren els errors quan les dades no es poden carregar o guardar.
+
+Comprovar que la navegació entre les diferents pàgines continua funcionant correctament.
+
+Comprovar que no es dupliquen les accions en navegar entre les pàgines.
+
+Comprovar que l'aplicació es compila i funciona correctament en la versió final.
+
+Versió
+
+Exercici: E05
+
+Branca: ia2/e05-persistencia
+
+Versió: v1.0.0
