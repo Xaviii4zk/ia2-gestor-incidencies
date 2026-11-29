@@ -2,6 +2,7 @@ import './style.css'
 import { obtenirIncidencies } from './services/incidenciesService.js'
 import { Llistat } from './components/Llistat.js'
 import { obtenirRuta, iniciarRouter } from './router.js'
+import { Detall } from './components/Detall.js'
 
 const incidencies = obtenirIncidencies();
 
@@ -25,11 +26,25 @@ function mostrarVista() {
         vista.innerHTML = Llistat(incidencies);
     } 
     else if (ruta.vista === 'detall') {
-        vista.innerHTML = `
-            <h2>Detall de la incidència ${ruta.id}</h2>
-            <p>Vista de detall en desenvolupament.</p>
-        `;
-    } 
+        let incidenciaTrobada = null;
+
+        for (const incidencia of incidencies) {
+            if (incidencia.id === Number(ruta.id)) {
+                incidenciaTrobada = incidencia;
+            }
+        }
+
+        if (incidenciaTrobada !== null) {
+            vista.innerHTML = Detall(incidenciaTrobada);
+        }
+        else {
+            vista.innerHTML = `
+                <h2>Incidència no trobada</h2>
+                <p>No existeix cap incidència amb aquest ID.</p>
+                <a href="#/incidencies">Tornar al llistat</a>
+            `;
+        }
+    }
     else {
         vista.innerHTML = `
           <h2>Ruta no encontrada</h2>
